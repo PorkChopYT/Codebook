@@ -1,6 +1,5 @@
 vector<vector<pll>> v(max_n);
 ll dis[max_n];
-bool isvisited[max_n];
 
 void dijkstra(ll st){
     for(int i = 1; i <= n; i++){
@@ -12,10 +11,12 @@ void dijkstra(ll st){
     while(pq.size()){
         ll tar = pq.top().ss, len = pq.top().ff;
         pq.pop();
-        if(!isvisited[tar]){
-            dis[tar] = min(dis[tar], len);
-            for(auto [x, w]: v[tar]) pq.push({len+w, x});
-            isvisited[tar] = 1;    
-        }
+        if(dis[tar] < len) continue;
+        dis[tar] = min(dis[tar], len);
+        for(auto [x, w]: v[tar]){
+            if(dis[tar]+w < dis[x]){
+                pq.push({x, dis[tar]+w});
+                dis[x] = dis[tar]+w;
+            }
     }
 }
