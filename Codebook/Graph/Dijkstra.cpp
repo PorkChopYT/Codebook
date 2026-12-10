@@ -6,7 +6,7 @@ void dijkstra(ll st){
         isvisited[i] = 0;
         dis[i] = llmx;
     }
-    priority_queue<pll, pll, greater<pll>> pq; // dis, tar
+    priority_queue<pll, vector<pll>, greater<pll>> pq; // dis, tar
     pq.push({0, st}); // change starting point if needed 
     while(pq.size()){
         ll tar = pq.top().ss, len = pq.top().ff;
