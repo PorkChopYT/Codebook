@@ -18,5 +18,6 @@ void dijkstra(ll st){
                 pq.push({x, dis[tar]+w});
                 dis[x] = dis[tar]+w;
             }
+        }
     }
 }
