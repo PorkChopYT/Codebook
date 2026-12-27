@@ -13,7 +13,7 @@ void dijkstra(ll st){
         dis[tar] = min(dis[tar], len);
         for(auto [x, w]: v[tar]){
             if(dis[tar]+w < dis[x]){
-                pq.push({x, dis[tar]+w});
+                pq.push({dis[tar]+w, x});
                 dis[x] = dis[tar]+w;
             }
         }
